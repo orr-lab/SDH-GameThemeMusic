@@ -1,16 +1,13 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import {
   afterPatch,
-  fakeRenderComponent,
   findInReactTree,
   findInTree,
-  findModuleByExport,
-  Export,
+  findVar,
   MenuItem,
   Navigation,
   Patch
 } from '@decky/ui'
-import { FC } from 'react'
 import useTranslations from '../hooks/useTranslations'
 
 function ChangeMusicButton({ appId }: { appId: number }) {
@@ -36,6 +33,8 @@ const spliceChangeMusic = (children: any[], appid: number) => {
       (x) => x?.onSelected && x.onSelected.toString().includes('AppProperties')
     )
   )
+  // Submenus (e.g. "Manage") have no "Properties...", so leave them alone
+  if (propertiesMenuItemIdx === -1) return
   children.splice(
     propertiesMenuItemIdx,
     0,
@@ -167,14 +166,31 @@ const contextMenuPatch = (LibraryContextMenu: any) => {
 }
 
 /**
- * Game context menu component.
+ * Finds Steam's game context menu class by its method names. Since the Dec 2026
+ * client (Vite build) it's no longer exported, so it has to be looked up in the
+ * module scopes, which needs Decky Loader 4 or newer.
  */
-export const LibraryContextMenu = fakeRenderComponent(
-  Object.values(
-    findModuleByExport(
-      (e: Export) => e?.toString && e.toString().includes('().LibraryContextMenu')
-    )
-  ).find((sibling) => sibling?.toString().includes('navigator:')) as FC
-).type
+const findLibraryContextMenu = () =>
+  findVar(
+    (v) =>
+      v?.prototype?.AddToNewCollection &&
+      v?.prototype?.AddToFavorites &&
+      v?.prototype?.BuildManageSubmenu
+  )
 
-export default contextMenuPatch
+/**
+ * Adds "Change theme music..." to the game context menu. If Steam changes the
+ * menu again, only this entry goes missing instead of the whole plugin failing.
+ */
+const patchGameContextMenu = () => {
+  try {
+    const LibraryContextMenu = findLibraryContextMenu()
+    if (LibraryContextMenu) return contextMenuPatch(LibraryContextMenu)
+    console.error('GTM: game context menu not found')
+  } catch (e) {
+    console.error('GTM: could not patch the game context menu', e)
+  }
+  return undefined
+}
+
+export default patchGameContextMenu

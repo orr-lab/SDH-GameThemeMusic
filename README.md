@@ -16,6 +16,7 @@ Modified from [ChrisMack32/SDH-GameThemeMusic](https://github.com/ChrisMack32/SD
 - **Use yt-dlp and Download Music are on by default** for new installs (existing settings are kept).
 
 ### Fixes
+- **December 2026 Steam update** (1.8.5): the plugin loads again instead of failing with "Cannot convert undefined or null to object". Needs Decky Loader 4.0 or newer.
 - **yt-dlp**: bundled yt-dlp updated to 2026.08.19 (the older one gets HTTP 403 from YouTube), and yt-dlp's default YouTube clients are used instead of `tv_simply`.
 - **Download errors**: yt-dlp failures are checked and logged, and show "Download failed" instead of "Selected".
 - **Video IDs starting with "-"** no longer break yt-dlp.
@@ -29,7 +30,7 @@ Modified from [ChrisMack32/SDH-GameThemeMusic](https://github.com/ChrisMack32/SD
 
 ## Installing this version
 
-You need [Decky Loader](https://github.com/SteamDeckHomebrew/decky-loader) on your Steam Deck. The Decky store still has the older version, so install this one manually. Everything below is done on the Deck in Game Mode.
+You need [Decky Loader](https://github.com/SteamDeckHomebrew/decky-loader) 4.0 or newer on your Steam Deck. The Decky store still has the older version, so install this one manually. Everything below is done on the Deck in Game Mode.
 
 1. **Turn on Decky's developer mode** (one time only): press the **…** button, open the **plug icon** (Decky), press the **gear icon**, and turn on **Developer mode**.
 2. **Install from URL**: in the same Decky settings, open **Developer**, choose **Install Plugin from URL**, and enter:

@@ -6,7 +6,7 @@ import { GiMusicalNotes } from 'react-icons/gi'
 import Settings from './components/settings'
 import patchLibraryApp from './lib/patchLibraryApp'
 import { HoverPlayer } from './lib/hoverPlayer'
-import patchContextMenu, { LibraryContextMenu } from './lib/patchContextMenu'
+import patchContextMenu from './lib/patchContextMenu'
 import ChangeTheme from './components/changeTheme'
 import {
   AudioLoaderCompatState,
@@ -40,7 +40,7 @@ export default definePlugin(() => {
     }
   )
 
-  const patchedMenu = patchContextMenu(LibraryContextMenu)
+  const patchedMenu = patchContextMenu()
 
   const AppStateRegistrar =
     SteamClient.GameSessions.RegisterForAppLifetimeNotifications(
